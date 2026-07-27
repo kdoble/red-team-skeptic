@@ -1,0 +1,17 @@
+# Microsoft Office lock files. These are binary and embed the author's real
+# name in raw bytes, so they must never reach a public repository.
+~$*
+
+# OS and editor cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
