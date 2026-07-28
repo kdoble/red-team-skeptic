@@ -2,6 +2,19 @@
 # name in raw bytes, so they must never reach a public repository.
 ~$*
 
+# Secrets and local config
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+
+# Editor and agent state
+.idea/
+.vscode/
+.claude/
+*.code-workspace
+
 # OS and editor cruft
 .DS_Store
 Thumbs.db

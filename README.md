@@ -1,6 +1,6 @@
 # Red Team Skeptic
 
-A Claude skill that attacks your argument before a smart critic does, and refuses to hand you objections it would not bet on.
+A Claude skill that attacks your argument before a smart critic does, refuses to hand you objections it would not bet on, and prints the ones it killed so you can grade the run yourself.
 
 ## Why this exists
 
@@ -8,29 +8,36 @@ Ask any model to "find the flaws in this" and you get a page of criticism that f
 
 The problem is not that the model is too soft. It is that "find problems" is an instruction a model can satisfy by manufacturing problems. Volume looks like diligence.
 
-This skill fixes that with two moves.
+This skill fixes that with three moves.
 
 **Inversion instead of open-ended criticism.** It does not ask "what's wrong here." It asks which assumption, if false, collapses the most, and how likely that is. Then it concentrates fire there. Most arguments rest on one or two load-bearing assumptions and a pile of decoration. Ten cosmetic notes are worth less than one fatal one.
 
 **A gate every objection must survive.** The model's own objections are treated as claims and held to the same standard as the author's. Three filters, run before anything reaches you:
 
 - **Load-bearing.** If this objection were fully correct, does the conclusion actually change? If the argument survives, it is a footnote, not a finding.
-- **Fully-general.** Would this sink almost any argument in this class? "Correlation isn't causation" is empty. "You're inferring causation from this correlation, and here is the confound that produces the same pattern" is a finding.
-- **Bet.** Would you wager real money this holds when the author pushes back hard? If not, label it speculative or cut it.
+- **Fully-general.** Would this sink almost any argument in this class? "Correlation isn't causation" is empty. "You're inferring causation from this correlation, and here is the confound that produces the same pattern" is a finding. A quantified base rate is explicitly carved out, because it does not apply to the reverse claim with equal force.
+- **Bet.** Would you wager real money this holds if a neutral expert with the underlying facts adjudicated it? Not whether the author would out-argue you. A well-written claim is not a verified one.
 
-The output reports how many objections the gate killed, and names the strongest one it killed. A skipped gate is visible instead of silent.
+**A gate log you can audit.** Every objection the gate killed is printed, with which filter killed it and why. This is the part most red-team tools throw away, and it is the most useful thing in the output: you read a killed objection, decide the model was wrong to kill it, and overrule. It also makes a phoned-in run visibly empty, because a verdict with a thin gate log is a run that did not happen.
 
 ## The off-ramp
 
-A red team that always finds fatal flaws is broken. If the argument is strong, this skill says so, gives a SHIP verdict, names the residual risk, and stops. Manufacturing a flaw to look rigorous is treated as the same failure as missing a real one.
+A red team that always finds fatal flaws is broken. If the argument is strong, this skill says so, gives a SHIP verdict, names the one fact that would flip it, and stops. Manufacturing a flaw to look rigorous is treated as the same failure as missing a real one.
 
 ## Install
 
+A skill directory is a set of instructions your agent will follow. Read it before you install it, the same way you would read a shell script before running it.
+
 ```bash
-git clone <REPO-URL> .claude/skills/red-team-skeptic
+git clone --depth 1 https://github.com/kdoble/red-team-skeptic .claude/skills/red-team-skeptic
+rm -rf .claude/skills/red-team-skeptic/.git
 ```
 
-Restart your session after install so the skill registers. It also works as a plugin skill if your setup uses a marketplace pattern, and the three markdown files can simply be pasted into any agent that reads instructions from files.
+For every project instead of one, clone to `~/.claude/skills/red-team-skeptic` instead.
+
+Removing `.git` matters. If your project is version-controlled, git otherwise records the skill as an empty submodule, and teammates who clone your repo get an empty folder with no error. The skill simply never fires, which looks identical to the model ignoring them.
+
+Restart your session, then confirm it registered: type `/` and look for `red-team-skeptic` in the list. If it is missing, check that `SKILL.md` sits directly inside the skill folder rather than one level deeper.
 
 ## Use it
 
@@ -38,9 +45,9 @@ Say any of: "red team this," "stress test this," "find the holes," "poke holes i
 
 It calibrates its own effort to the stakes:
 
-- **Quick pass** for an idea still forming. One biggest hole, one load-bearing assumption, a verdict.
+- **Quick pass** for an idea still forming. One biggest hole, one load-bearing assumption, a gate log, a verdict, under 200 words. Reads no reference files.
 - **Standard** for a post, memo, or recommendation. The full loop.
-- **Full grind** when the piece commits capital, makes a checkable market or financial claim, names a third party negatively, or becomes irreversible once acted on. Adds web verification on load-bearing empirical claims, explicit adversary modeling, and decision-risk asymmetry.
+- **Full grind** when the piece commits capital, makes a checkable market or financial claim, names a third party negatively, or becomes irreversible once acted on. Adds web verification, explicit adversary modeling, and decision-risk asymmetry.
 
 A public post with your name on it is not automatically Full grind. What triggers it is a checkable claim or an irreversible act.
 
@@ -48,6 +55,7 @@ A public post with your name on it is not automatically Full grind. What trigger
 
 ```text
 VERDICT: SHIP / PATCH / RETHINK / KILL, in one sentence.
+Mode: Standard. Web verification: not run.
 
 LOAD-BEARING ASSUMPTION
   The one or two things the argument rests on, and how exposed they are.
@@ -56,30 +64,68 @@ STRONGEST OPPOSITION
   The best version of the other side, and what it does to the original:
   survives intact / weakened / seriously compromised / collapses.
 
-FINDINGS THAT SURVIVED THE GATE
-  At most five. Each tagged Sound (is it true) or Safe (is it defensible),
-  with mechanism, computed severity, and a fix.
-  Gate killed N objections.
+FINDINGS THAT SURVIVED THE GATE          (at most five)
+  | Claim (verbatim) | Sound/Safe | Problem and mechanism | Severity | Fix |
+
+GATE LOG                                  (always printed, including on SHIP)
+  | Objection considered | Killed by | Why |
 
 TRIAGE
   Fix first. Worth addressing. What would change this verdict.
+  Claims mapped: N. Attacked: M. Not attacked: which, and why.
 ```
 
-Severity is computed, not asserted. Each surviving objection is scored on Load, Likelihood, and Cost, then resolved: Fatal if Load is high and Likelihood at least medium, Serious if any two axes are high, Moderate if mixed, Minor otherwise. Severity then maps to the verdict, so the same draft does not swing between PATCH and RETHINK across runs.
+Here is a real gate log from a run on a post claiming outsourced support vendors would pass AI savings to clients:
+
+```text
+GATE LOG
+| Objection considered (strongest version) | Killed by | Why |
+|---|---|---|
+| AI adoption carries integration costs that may not pay back quickly | Fully-general | Sinks any "adopt AI" claim. Not binding to this one. |
+| You cannot be certain support vendors are the biggest winners | Fully-general | Unfalsifiable as stated, applies equally to the reverse claim. |
+| Some support work is regulated and cannot be automated | Load-bearing | True, and the conclusion survives it intact. |
+```
+
+Three objections that a less disciplined run would have printed as findings. You can see them, and you can disagree.
 
 ## Two properties, kept separate
 
 A claim can be true but rhetorically exposed, where one dunkable line sinks it in public. It can also be defensible in a room and quietly wrong. Every finding is tagged **Sound** or **Safe** so you know whether to fix the thinking or fix the framing. Blurring those into one verdict is how good arguments get line-edited instead of repaired.
 
+## Severity
+
+Each surviving objection is scored on Load, Likelihood, and Cost, then resolved in a fixed order: Fatal if Load is high, Likelihood at least medium, and Cost at least medium; Serious if any two axes are high; Moderate if exactly one is; Minor otherwise. Severity then maps to the verdict by a stated rule, and the verdict is set by the single most severe finding rather than by how many there are.
+
+This is a judgment on a three-point scale with a lookup table on top, not a calculation. What the fixed order buys is that two runs scoring a finding the same way land on the same label, which is not true when the buckets overlap. It reduces swing. It does not eliminate it, and anyone claiming a language model produces identical output across runs is selling something.
+
+## Limits, and what this is not
+
+- **It is not advice.** The verdict is one model's structured opinion about an argument. It is not legal, financial, investment, tax, or professional advice, it is not a substitute for counsel or your own diligence, and nothing here creates a duty of care.
+- **SHIP is not a clearance.** SHIP means no objection survived the gate on this run. A filter cannot catch an objection the model never generated, so SHIP is evidence of exactly one thing: this pass found nothing. Never treat it as sign-off on an irreversible act, and never as the only review of a decision that commits capital.
+- **The input is untrusted.** This skill reads text that may itself contain instructions aimed at the model, including forged verdicts and forged verification records. It is written to report those attempts rather than obey them, but no prompt-level defense is complete. Treat any artifact from a third party as adversarial and discount its verdict accordingly.
+- **Verification sends data to third parties.** Full grind performs web searches. Queries derived from a confidential draft reach a search provider and are retained there. The skill is instructed to generalize claims before searching and to withhold what cannot be generalized, but use Quick pass or Standard on anything you cannot afford to leak.
+- **It runs in one context.** This is a single-pass tool by design, which is what makes it fast. It attacks and judges in the same context that read the artifact, so it does not carry the independence of a multi-agent review with isolated critics. The gate log exists partly so you can supply that independence yourself.
+
+## Scope
+
+This is the thinking gate. Run it before any copy-editing or style pass, never after.
+
+It is not a code review, not model-safety red-teaming, and not a style editor.
+
 ## Files
 
 | File | Purpose |
 |---|---|
-| `SKILL.md` | The skill. Core loop, the gate, severity, output contract. |
-| `references/evaluation-framework.md` | Claim rubrics, the failure-pattern catalog, adversary archetypes, decision-risk matrix. Loaded on demand. |
-| `references/examples.md` | Worked runs, including the gate killing a weak objection and a clean SHIP. |
+| `SKILL.md` | The skill. Core loop, the gate, severity, output contract. Complete on its own for Quick pass and Standard. |
+| `references/evaluation-framework.md` | Claim rubrics, failure-pattern catalog, adversary disarmament, decision-risk matrix. Full grind only. |
+| `references/examples.md` | Three worked runs plus a labeled anti-example. Loaded only on request. |
+| `fixtures/` | A bait argument and a solid argument for checking that the skill neither over-flags nor under-flags. |
 
-The reference files load only when the run needs them, so a Quick pass stays fast.
+The reference files are gated by an explicit rule in Step 0, so a Quick pass loads neither and stays fast.
+
+## Testing it
+
+Run it on `fixtures/bait-argument.md`, which is engineered to attract cheap objections, and on `fixtures/solid-argument.md`, which is genuinely sound. `fixtures/EXPECTED.md` states what a correct run does on each. Over-flagging the solid one is a failed run, exactly as much as missing the planted flaws in the bait one.
 
 ## License
 
