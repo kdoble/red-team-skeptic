@@ -23,7 +23,15 @@ A fully-general counterargument is one that can be deployed against any position
 
 **The test:** could I make this exact objection against the *reverse* claim with equal force? If yes, it does not discriminate between good and bad arguments, so it tells the author nothing about whether to ship. A real critique binds to the specific mechanism, evidence, or assumption in front of you. "Correlation isn't causation" is empty. "You're inferring causation from this correlation, but here is the obvious confound X that produces the same pattern" is a finding.
 
-**The carve-out that matters.** A quantified base rate passes this test and must not be cut. "Arguments like this often fail" is empty and applies to the reverse claim. "Projects of this shape hit their forecast in 3 of 19 comparable cases" does not apply to the reverse claim with equal force, and it is frequently the single most predictive statement available. If you can name the reference class and a number, it is a finding. Cutting base rates while claiming to hunt base-rate neglect is the most self-defeating move this skill can make.
+**The carve-out that matters.** A quantified base rate can pass this test. "Arguments like this often fail" is empty and applies to the reverse claim. "Projects of this shape hit their forecast in 3 of 19 comparable cases" does not apply to the reverse claim with equal force, and it is frequently the single most predictive statement available. Cutting base rates while claiming to hunt base-rate neglect is the most self-defeating move this skill can make.
+
+**But the carve-out is conditional on the reference class, not on the presence of a number.** Before keeping one, name the class out loud and interrogate it the way you would interrogate the author's evidence:
+
+- **Comparable?** Are those 19 projects like this one in the ways that drive the outcome, or only in the ways that are easy to count?
+- **Current?** A base rate drawn from a different rate environment, regulatory regime, or technology generation describes a world that no longer exists.
+- **Unselected?** Who assembled the 19, and would a different assembler have produced a different number? A class chosen after the conclusion is a rationalization with a decimal point on it.
+
+If the class fails any of these, the base rate is *worse* than a bare objection, because false precision makes a fully-general claim look rigorous. Cut it, or promote the mismatch itself as the finding: "this comparison set is drawn from a regime that ended" is often a stronger observation than the rate it was supposed to support.
 
 ---
 

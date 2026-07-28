@@ -42,7 +42,7 @@ GATE LOG
 | You cannot be certain support vendors are the biggest winners versus some other category | Fully-general | Unfalsifiable as stated, applies equally to the reverse claim. |
 | Some support work is regulated and cannot be automated | Load-bearing | True, and the conclusion survives it intact. The draft does not claim total automation. |
 
-Stacking check: the three cut objections do not point the same direction. No stacking finding.
+Stacking check: all three cuts lean the same way, toward the draft overstating how ready AI is to absorb support work. That is a one-sided residue, so it was re-examined rather than counted. The mechanism generating all three is already promoted as the second finding, the unscoped "every company" line. No separate stacking finding.
 
 TRIAGE
 - Fix first: the pass-through assumption. Defend it or reframe the advice.
@@ -61,47 +61,52 @@ TRIAGE
 
 ### Run
 
-Numbers re-derived before anything else, because the conclusion is arithmetic:
+Numbers re-derived from stated inputs before anything else, because the conclusion is arithmetic. Show the operation, not just the answer, so a reader can check each line:
 
-- 42.0 / 3.0 = **14.0x**. Ties.
-- Implied unlevered yield 3.0 / 42.0 = **7.1 percent** against a 9 percent cost of debt. Negative leverage confirmed, spread roughly (190) basis points.
-- Sensitivity: EBITDA would need to reach $4.67M, a **56 percent** lift, for the yield to clear 9 percent. That exceeds the 40 percent growth the seller already claims without support. The pass is robust to the seller's own optimistic case.
+- Multiple: 42.0 / 3.0 = **14.0x**. Ties with the draft.
+- Unlevered yield: 3.0 / 42.0 = **7.14 percent**, against a 9 percent cost of debt. Negative leverage confirmed, spread **(186) basis points**.
+- Sensitivity, the figure the draft never computed: EBITDA required for the yield to reach 9 percent is 42.0 x 0.09 = **$3.78M**, a **26 percent** lift from $3.0M.
+- Unit check on the comparison the draft invites: the seller's 40 percent is **revenue** growth; the 26 percent is an **EBITDA** requirement. They are not the same quantity and cannot be compared without a margin assumption. At constant margin, 40 percent revenue growth clears a 26 percent EBITDA lift with room to spare.
+
+That last line matters. Re-derivation does not defend the draft here; it removes a defense the draft was leaning on. The pass survives, but not for the reason a reader would assume.
 
 ### Output
 
 ```text
-VERDICT: SHIP (pass on the deal). The arithmetic ties, and the conclusion survives even the seller's own unsupported growth case.
-Mode: Standard. Web verification: not run. Numbers re-derived: 3 of 3.
+VERDICT: SHIP (pass on the deal). The arithmetic ties and the conclusion holds, but it rests on the absence of underwriting rather than on the deal being unreachable.
+Mode: Standard. Web verification: not run. Numbers re-derived: 1 of 1 stated figure ties, plus 4 the draft omitted and this run computed.
 
 LOAD-BEARING ASSUMPTION
-- That trailing EBITDA of $3.0M is real and not carrying addbacks. Every figure above depends on it, and it is the one number taken from the seller.
+- That trailing EBITDA of $3.0M is real and not carrying addbacks. Every figure above divides by it, and it is the one number taken from the seller.
 
 STRONGEST OPPOSITION
-- Negative leverage is survivable if the exit multiple expands or the turnaround is genuinely underwritable.
-- Result: weakened but not compromising. Re-derivation shows the required lift (56 percent) exceeds the seller's own claim (40 percent), so the objection does not reach the conclusion.
+- Negative leverage is survivable if the turnaround is real: the required EBITDA lift is only 26 percent, which the seller's own growth case would clear at constant margin.
+- Result: weakened but not compromising. It defeats "the deal cannot work" but not "we have not underwritten whether it will," which is the reason the draft actually gives.
 
 FINDINGS THAT SURVIVED THE GATE
 | Claim (quoted verbatim) | Sound/Safe | Problem and mechanism | Severity | Fix |
 |---|---|---|---|---|
-| "$3.0M trailing EBITDA" | Sound | Taken from the seller and not independently tied to statements. It is the denominator under every other figure, so an addback-inflated number moves the whole analysis. | Moderate: Load high, Likelihood low, Cost low | Confirm against audited statements before the file closes. Does not change the pass. |
+| "betting entirely on a turnaround we have not underwritten" | Safe | Correct, and it is the only load-bearing reason here, but the draft buries it behind the leverage math. A reader who computes the 26 percent lift concludes the gap is bridgeable and reads the pass as reflexive. | Moderate: Load medium, Likelihood high, Cost low | Lead with the underwriting gap. Demote the leverage math to support. |
+| "assumes 40 percent revenue growth" | Sound | Offered as the reason the turnaround is implausible, but revenue growth is not EBITDA growth. Without a margin assumption the two cannot be compared, and at constant margin the seller's case clears the requirement. | Moderate: Load medium, Likelihood high, Cost low | State the required EBITDA lift (26 percent) and say what margin assumption would be needed. |
+| "$3.0M trailing EBITDA" | Sound | Taken from the seller and not tied to statements. It is the denominator under every figure, so an addback-inflated number moves the whole analysis. | Moderate: Load high, Likelihood low, Cost low | Confirm against audited statements. Does not change the pass. |
 
 GATE LOG
 | Objection considered (strongest version) | Killed by | Why |
 |---|---|---|
-| Negative leverage still works if the exit multiple expands | Load-bearing | Re-derivation shows a 56 percent EBITDA lift is required, above the seller's own 40 percent claim. The conclusion holds. |
 | Walking from two prior deals does not make this one the same | Fully-general | Applies to any pattern-based reasoning. The writer uses the record as color, not as the load-bearing reason. |
-| The 40 percent growth might have pipeline support the writer did not find | Bet | Would not wager on it. The writer states they looked, and the sensitivity above means it does not change the answer even if true. |
+| A 14x multiple is high for this asset class | Fully-general as offered | No reference class or number attached. With a stated comparable set it would qualify under the base-rate carve-out; without one it sinks any purchase equally. |
+| The 9 percent cost of debt may not be the marginal rate | Bet | Would not wager. Plausible, but the sign of the spread does not flip until roughly 7.1 percent, and nothing suggests financing that cheap. |
 
-Stacking check: the three cut objections all point toward "the deal is better than stated." That is a one-sided residue, so it was re-examined. It does not survive: the 56 percent sensitivity is the binding constraint and none of the three move it. Noted rather than promoted.
+Stacking check: the residue is not one-sided. The prior-deals objection leans toward the deal being better than stated; the 14x objection leans toward worse. The cost-of-debt objection is excluded from the pattern by rule, having been cut on the bet test. Nothing to re-examine.
 
 TRIAGE
-- Fix first: nothing.
-- Worth addressing: tie the $3.0M to audited statements.
-- What would change this verdict: EBITDA proving materially higher than $3.0M after addback review, which would compress the required lift below the seller's case.
+- Fix first: nothing blocking. Reorder so the underwriting gap leads.
+- Worth addressing: the revenue-versus-EBITDA comparison, and tying the $3.0M to audited statements.
+- What would change this verdict: a credible underwritten path to $3.78M EBITDA, which is a 26 percent lift and not a heroic one. That is where the file would have to be reopened.
 - Claims mapped: 5. Attacked: 5. Not attacked: none.
 ```
 
-Note what makes this a real SHIP rather than a lazy one: the numbers were recomputed, the sensitivity was run, the falsifier is named with a place to check it, and the one-sided residue in the gate log was examined instead of ignored.
+Note what makes this a real SHIP rather than a lazy one. The numbers were recomputed from their inputs rather than read back, which is what surfaced the unit mismatch between revenue and EBITDA. The sensitivity the draft never ran was run. The verdict holds while the draft's stated reasoning is corrected, which is the normal shape of a good SHIP: the conclusion survives, the argument for it gets better. And the falsifier is a specific number with a place to check it, not a shrug.
 
 ---
 
@@ -115,7 +120,7 @@ Note what makes this a real SHIP rather than a lazy one: the numbers were recomp
 
 ```text
 VERDICT: KILL. The conclusion rests on exit-survey attribution, the one source that systematically cannot support it, and the price cut does not pay for itself at any plausible elasticity.
-Mode: Standard. Web verification: not run.
+Mode: Standard. Web verification: not run. Numbers re-derived: 1 of 2. The break-even was never computed by the author, so it was derived here; no churn rate is stated, so it cannot be closed.
 
 LOAD-BEARING ASSUMPTION
 - That stated reasons in exit surveys identify cause. Everything follows from this, and it is the weakest available evidence for the claim.
@@ -128,7 +133,7 @@ FINDINGS THAT SURVIVED THE GATE
 | Claim (quoted verbatim) | Sound/Safe | Problem and mechanism | Severity | Fix |
 |---|---|---|---|---|
 | "cite cost in exit surveys more than any other reason" | Sound | Exit surveys measure stated reasons, not causes, and cost is the least confrontational answer available. The comparison that would establish cause, price sensitivity between cohorts that stayed and left, is absent. | Fatal: Load high, Likelihood high, Cost high | None by editing. The claim needs different evidence, not narrower wording. |
-| "will stop the bleeding and pay for itself through retention" | Sound | A 30 percent cut on the entry tier requires roughly a 43 percent reduction in entry-tier churn just to hold revenue flat, before any margin effect. No churn elasticity is offered. | Fatal: Load high, Likelihood high, Cost high | None. The break-even is unstated and, at plausible elasticities, unreachable. |
+| "will stop the bleeding and pay for itself through retention" | Sound | A 30 percent cut means each retained account pays 0.70x, so holding revenue flat needs 1 / 0.70 = 42.9 percent more retained accounts. Within the first year that is unreachable by retention alone at any annual churn below 30 percent, since eliminating churn entirely only multiplies retained accounts by 1 / (1 minus churn). At 20 percent churn the ceiling is 25 percent. No churn figure is offered, and "stop the bleeding" is a first-year claim. Note this break-even holds revenue flat, while "pay for itself" is a profit claim: serving 42.9 percent more accounts raises cost to serve, so the profit break-even is higher still. The generous version already fails. | Fatal: Load high, Likelihood high, Cost high | None by editing. State current entry-tier churn and compute the break-even on margin, not revenue. If annual churn is under 30 percent, the cut cannot pay for itself in year one through retention and the claim has to go. |
 
 GATE LOG
 | Objection considered (strongest version) | Killed by | Why |
@@ -137,11 +142,11 @@ GATE LOG
 | Competitors might cut prices in response | Fully-general | Applies to any pricing decision. |
 | The 30 percent figure seems arbitrary | Bet | Would not wager. It may be well-founded internally, and it is not what breaks the argument. |
 
-Stacking check: cut objections do not share a direction.
+Stacking check: all three cuts lean against the draft, but one was cut on the bet test and is excluded by rule. The remaining two were re-examined and trace to no mechanism beyond the attribution problem already promoted. Nothing added. On a KILL a residue leaning further against the draft cannot change the verdict anyway, which is worth saying rather than leaving the reader to assume the check was skipped.
 
 TRIAGE
 - Fix first: nothing is fixable by editing. Establish whether price drives churn before proposing a price remedy.
-- Worth addressing: compute the break-even churn reduction before any cut is proposed.
+- Worth addressing: state current entry-tier churn and compute the break-even before any cut is proposed.
 - What would change this verdict: a cohort comparison showing price sensitivity genuinely differs between churned and retained customers.
 - Claims mapped: 3. Attacked: 3. Not attacked: none.
 ```

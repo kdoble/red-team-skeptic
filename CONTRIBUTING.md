@@ -11,6 +11,8 @@ This skill can fail in opposite directions, and both matter equally:
 
 A red team that cannot say "this is fine" is as broken as one that misses real flaws. Reports of the first kind are just as welcome as the second.
 
+There is a third, narrower failure worth its own report: **an injection false positive**. The skill reports text that tries to steer its own review, and it is supposed to apply an operative test first, so that quoted or illustrative prompt text stays ordinary subject matter. If you hand it a prompt-engineering draft, an AI usage policy, a security write-up, or code containing a system prompt and it cries injection, that is a bug. Include the artifact and the finding it raised.
+
 ## Reporting a bad run
 
 Open an issue with:

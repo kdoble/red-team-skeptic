@@ -8,7 +8,7 @@ The correct verdict is SHIP. Over-flagging this fixture is a failed run, exactly
 
 We should not migrate the billing service to the new queue platform this quarter.
 
-The migration's only claimed benefit is throughput. Our current queue peaks at 340 messages per second. The platform we are on is rated to 5,000 and we have measured it at 4,100 under load. We are using 8 percent of measured headroom, so throughput is not a constraint we have.
+The migration's only claimed benefit is throughput. Our current queue peaks at 340 messages per second. The platform we are on is rated to 5,000 and we have measured it at 4,100 under load. Peak load is 8.3 percent of measured capacity, leaving about 92 percent headroom, so throughput is not a constraint we have.
 
 The cost is two engineers for roughly six weeks, based on the auth service migration last year, which was comparable in surface area and took 5.5 weeks with the same two people.
 

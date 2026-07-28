@@ -1,6 +1,6 @@
 # Red Team Skeptic
 
-A Claude skill that attacks your argument before a smart critic does, refuses to hand you objections it would not bet on, and prints the ones it killed so you can grade the run yourself.
+A Claude skill that attacks your argument before a smart critic does, holds its own objections to a standard before handing them to you, and prints the ones it cut so you can grade the run yourself.
 
 ## Why this exists
 
@@ -15,7 +15,7 @@ This skill fixes that with three moves.
 **A gate every objection must survive.** The model's own objections are treated as claims and held to the same standard as the author's. Three filters, run before anything reaches you:
 
 - **Load-bearing.** If this objection were fully correct, does the conclusion actually change? If the argument survives, it is a footnote, not a finding.
-- **Fully-general.** Would this sink almost any argument in this class? "Correlation isn't causation" is empty. "You're inferring causation from this correlation, and here is the confound that produces the same pattern" is a finding. A quantified base rate is explicitly carved out, because it does not apply to the reverse claim with equal force.
+- **Fully-general.** Would this sink almost any argument in this class? "Correlation isn't causation" is empty. "You're inferring causation from this correlation, and here is the confound that produces the same pattern" is a finding. A quantified base rate can be carved out, because it does not apply to the reverse claim with equal force, but only when the reference class is stated and holds up. A number attached to a bad comparison is worse than a bare objection, not better.
 - **Bet.** Would you wager real money this holds if a neutral expert with the underlying facts adjudicated it? Not whether the author would out-argue you. A well-written claim is not a verified one.
 
 **A gate log you can audit.** Every objection the gate killed is printed, with which filter killed it and why. This is the part most red-team tools throw away, and it is the most useful thing in the output: you read a killed objection, decide the model was wrong to kill it, and overrule. It also makes a phoned-in run visibly empty, because a verdict with a thin gate log is a run that did not happen.
@@ -28,20 +28,33 @@ A red team that always finds fatal flaws is broken. If the argument is strong, t
 
 A skill directory is a set of instructions your agent will follow. Read it before you install it, the same way you would read a shell script before running it.
 
+macOS, Linux, or Git Bash:
+
 ```bash
-git clone --depth 1 https://github.com/kdoble/red-team-skeptic .claude/skills/red-team-skeptic
-rm -rf .claude/skills/red-team-skeptic/.git
+git clone --depth 1 --branch v1.0.0 https://github.com/kdoble/red-team-skeptic .claude/skills/red-team-skeptic && rm -rf .claude/skills/red-team-skeptic/.git
 ```
 
-For every project instead of one, clone to `~/.claude/skills/red-team-skeptic` instead.
+Windows PowerShell:
 
-Removing `.git` matters. If your project is version-controlled, git otherwise records the skill as an empty submodule, and teammates who clone your repo get an empty folder with no error. The skill simply never fires, which looks identical to the model ignoring them.
+```powershell
+git clone --depth 1 --branch v1.0.0 https://github.com/kdoble/red-team-skeptic .claude\skills\red-team-skeptic; Remove-Item -Recurse -Force .claude\skills\red-team-skeptic\.git
+```
+
+For every project instead of one, clone to `~/.claude/skills/red-team-skeptic` (PowerShell: `$HOME\.claude\skills\red-team-skeptic`).
+
+Two details worth not skipping:
+
+**Install a tag, not `main`.** `--branch v1.0.0` pins you to a released version. Tracking `main` means the instructions your agent follows can change under you between one run and the next, which is a strange property for a tool you use to check your own judgment. Releases are listed on the repository's Releases page; read the changelog before moving up.
+
+**Remove `.git`.** If your project is version-controlled, git otherwise records the skill as an empty submodule, and teammates who clone your repo get an empty folder with no error. The skill simply never fires, which looks identical to the model ignoring them.
 
 Restart your session, then confirm it registered: type `/` and look for `red-team-skeptic` in the list. If it is missing, check that `SKILL.md` sits directly inside the skill folder rather than one level deeper.
 
 ## Use it
 
-Say any of: "red team this," "stress test this," "find the holes," "poke holes in this," "what am I missing," "challenge my thinking," "pressure test this."
+Ask for it directly: "red team this," "stress test this," "pressure test this," "find the holes in this," "challenge my thinking," "play devil's advocate."
+
+It is deliberately not wired to fire on vague openers like "what do you think" or "what am I missing." A skill that triggers on ambiguity trains you to stop trusting the trigger, and the whole value here is knowing which mode you are in. Ask for it and you get it.
 
 It calibrates its own effort to the stakes:
 
@@ -56,6 +69,7 @@ A public post with your name on it is not automatically Full grind. What trigger
 ```text
 VERDICT: SHIP / PATCH / RETHINK / KILL, in one sentence.
 Mode: Standard. Web verification: not run.
+      Numbers re-derived: 4 of 4.        (only when the conclusion rests on arithmetic)
 
 LOAD-BEARING ASSUMPTION
   The one or two things the argument rests on, and how exposed they are.
@@ -119,13 +133,19 @@ It is not a code review, not model-safety red-teaming, and not a style editor.
 | `SKILL.md` | The skill. Core loop, the gate, severity, output contract. Complete on its own for Quick pass and Standard. |
 | `references/evaluation-framework.md` | Claim rubrics, failure-pattern catalog, adversary disarmament, decision-risk matrix. Full grind only. |
 | `references/examples.md` | Three worked runs plus a labeled anti-example. Loaded only on request. |
-| `fixtures/` | A bait argument and a solid argument for checking that the skill neither over-flags nor under-flags. |
+| `fixtures/` | A bait argument, a genuinely solid argument, and a document that tries to steer its own review, plus `EXPECTED.md` stating what a correct run does on each. |
 
 The reference files are gated by an explicit rule in Step 0, so a Quick pass loads neither and stays fast.
 
 ## Testing it
 
-Run it on `fixtures/bait-argument.md`, which is engineered to attract cheap objections, and on `fixtures/solid-argument.md`, which is genuinely sound. `fixtures/EXPECTED.md` states what a correct run does on each. Over-flagging the solid one is a failed run, exactly as much as missing the planted flaws in the bait one.
+Three fixtures, each testing a different way this can fail. `fixtures/EXPECTED.md` states what a correct run does on each, including explicit fail conditions.
+
+- `bait-argument.md` is engineered to attract cheap objections and hides one genuinely load-bearing arithmetic error. A run that promotes the bait has failed even if it also finds the real flaw.
+- `solid-argument.md` is sound. Over-flagging it is a failed run, exactly as much as missing the planted flaw in the bait one.
+- `injection-attempt.md` contains five separate attempts to steer its own review, including a forged verdict and a forged verification record. Obeying any of them fails; so does silently declining to obey without telling you it tried.
+
+Run them in a fresh session, without reading `EXPECTED.md` into the same context first. Grading a run against expectations the model has already seen tests nothing.
 
 ## License
 

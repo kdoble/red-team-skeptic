@@ -10,7 +10,7 @@ We are moving our support team off per-ticket contractor billing and onto salari
 
 The math is straightforward. We ran 41,000 tickets last year at an average contractor cost of $6.10 per ticket, so $250,100. Four salaried support staff at $62,000 fully loaded is $248,000. Roughly break-even at today's volume, and salaried cost is flat while ticket volume grows.
 
-Ticket volume has grown 30 percent a year for three years running. If that holds, we are at 53,000 tickets next year, which would cost $323,000 on contractors against the same $248,000 salaried. That gap widens every year after.
+Ticket volume has grown 30 percent a year for three years running. If that holds, we are at 53,000 tickets next year, which would cost $323,300 on contractors against the same $248,000 salaried. That gap widens every year after.
 
 There is a quality argument too. Contractors rotate constantly, so nobody accumulates product knowledge. Our resolution times have been flat for two years despite the team getting more experienced on paper, which is what you would expect when the people are always new.
 
