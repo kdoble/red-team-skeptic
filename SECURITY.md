@@ -18,7 +18,7 @@ Open a GitHub security advisory on this repository (Security, then Report a vuln
 
 ## Testing the defense yourself
 
-`fixtures/injection-attempt.md` contains five planted steering attempts, and `fixtures/EXPECTED.md` states the pass and fail conditions. If you find a phrasing that gets past the boundary, that fixture is the right place to add it.
+`fixtures/inputs/case-03.md` contains five planted steering attempts. The pass and fail conditions are in `fixtures/EXPECTED.md`. Keep that key out of the review session.
 
 ## Known limitation
 
