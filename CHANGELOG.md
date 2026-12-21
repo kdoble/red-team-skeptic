@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.1
+
+Released December 21, 2026.
+
+- The first worked review now scores the vendor pricing assumption as Fatal and returns RETHINK. The guide explains why Moderate or Minor findings can still allow SHIP.
+- The Bash and PowerShell examples install from a versioned ZIP and stop if the destination already exists. They leave existing files and Git history intact.
+- The three practice arguments now keep grading notes separate. The staffing case treats employee capacity as an assumption to verify.
+- Automated tests cover the installation steps, all 27 severity combinations and the practice cases.
+
 ## 1.0.0
 
 Initial release.
