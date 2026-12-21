@@ -2,7 +2,7 @@
 
 ## Scope
 
-This project ships prompt text, not executable code. The security-relevant surface is the instruction set in `SKILL.md` and `references/`, and specifically its handling of untrusted material submitted for review.
+The installed skill is prompt text. Its handling of untrusted material is defined in `SKILL.md` and `references/`. The installation commands and the repository's developer tests run separately from the skill.
 
 In scope:
 

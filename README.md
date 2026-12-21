@@ -26,29 +26,46 @@ A red team that always finds fatal flaws is broken. If the argument is strong, t
 
 ## Install
 
-A skill directory is a set of instructions your agent will follow. Read it before you install it, the same way you would read a shell script before running it.
+Download the [v1.0.0 release ZIP](https://github.com/kdoble/red-team-skeptic/archive/refs/tags/v1.0.0.zip) and extract it in Downloads. The archive pins the version and contains no Git history. Read `SKILL.md` and `references/` before installing. If extraction fails, stop.
 
-macOS, Linux, or Git Bash:
+Open a terminal in your project. Set `src` to the extracted folder that directly contains `SKILL.md`. Some ZIP tools add an extra folder. For an installation across all projects, start in your home directory instead.
+
+**Existing installation?** Both commands stop if the destination exists, even if it is empty. To compare releases, install the new one in a separate project first. Keep local changes and any existing Git history intact.
+
+**macOS, Linux or Git Bash**
 
 ```bash
-git clone --depth 1 --branch v1.0.0 https://github.com/kdoble/red-team-skeptic .claude/skills/red-team-skeptic && rm -rf .claude/skills/red-team-skeptic/.git
+src="$HOME/Downloads/red-team-skeptic-1.0.0"
+dest=".claude/skills/red-team-skeptic"
+test -f "$src/SKILL.md" && test -f "$src/LICENSE" &&
+  test -f "$src/references/examples.md" && test -f "$src/references/evaluation-framework.md" &&
+  mkdir -p .claude/skills && mkdir "$dest" &&
+  cp -R "$src/references" "$src/LICENSE" "$dest/" &&
+  cp "$src/SKILL.md" "$dest/" ||
+  (echo "Install stopped. Check the source folder and destination." >&2; exit 1)
 ```
 
-Windows PowerShell:
+**Windows PowerShell**
 
 ```powershell
-git clone --depth 1 --branch v1.0.0 https://github.com/kdoble/red-team-skeptic .claude\skills\red-team-skeptic; Remove-Item -Recurse -Force .claude\skills\red-team-skeptic\.git
+& {
+    $ErrorActionPreference = 'Stop'
+    $src = "$HOME\Downloads\red-team-skeptic-1.0.0"
+    $dest = '.claude\skills\red-team-skeptic'
+    foreach ($file in 'SKILL.md','LICENSE','references\examples.md','references\evaluation-framework.md') {
+        if (!(Test-Path -LiteralPath (Join-Path $src $file) -PathType Leaf)) {
+            throw "Incomplete source folder. Missing $file"
+        }
+    }
+    New-Item -ItemType Directory -Path '.claude\skills' -Force | Out-Null
+    New-Item -ItemType Directory -Path $dest | Out-Null
+    Copy-Item -LiteralPath "$src\references" -Destination $dest -Recurse
+    Copy-Item -LiteralPath "$src\LICENSE" -Destination $dest
+    Copy-Item -LiteralPath "$src\SKILL.md" -Destination $dest
+}
 ```
 
-For every project instead of one, clone to `~/.claude/skills/red-team-skeptic` (PowerShell: `$HOME\.claude\skills\red-team-skeptic`).
-
-Two details worth not skipping:
-
-**Install a tag, not `main`.** `--branch v1.0.0` pins you to a released version. Tracking `main` means the instructions your agent follows can change under you between one run and the next, which is a strange property for a tool you use to check your own judgment. Releases are listed on the repository's Releases page; read the changelog before moving up.
-
-**Remove `.git`.** If your project is version-controlled, git otherwise records the skill as an empty submodule, and teammates who clone your repo get an empty folder with no error. The skill simply never fires, which looks identical to the model ignoring them.
-
-Restart your session, then confirm it registered: type `/` and look for `red-team-skeptic` in the list. If it is missing, check that `SKILL.md` sits directly inside the skill folder rather than one level deeper.
+After a successful copy, restart your session, type `/` and look for `red-team-skeptic`. The file should be at `.claude/skills/red-team-skeptic/SKILL.md`.
 
 ## Use it
 
