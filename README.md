@@ -125,14 +125,21 @@ A claim can be true but rhetorically exposed, where one dunkable line sinks it i
 
 ## Severity
 
-Each surviving objection is scored on Load, Likelihood, and Cost, then resolved in a fixed order: Fatal if Load is high, Likelihood at least medium, and Cost at least medium; Serious if any two axes are high; Moderate if exactly one is; Minor otherwise. Severity then maps to the verdict by a stated rule, and the verdict is set by the single most severe finding rather than by how many there are.
+Score each surviving objection on Load, Likelihood, and Cost. Take the first matching rule.
+
+1. **Fatal** if Load is high and both Likelihood and Cost are at least medium.
+2. **Serious** if two axes are high.
+3. **Moderate** if one axis is high.
+4. **Minor** otherwise.
+
+The strongest finding and the repair it needs set the verdict. A Fatal finding can mean PATCH for a narrow correction, RETHINK for a change of premise, or KILL if the conclusion cannot be repaired. A Serious finding calls for PATCH if an edit fixes it and RETHINK otherwise.
 
 This is a judgment on a three-point scale with a lookup table on top, not a calculation. What the fixed order buys is that two runs scoring a finding the same way land on the same label, which is not true when the buckets overlap. It reduces swing. It does not eliminate it, and anyone claiming a language model produces identical output across runs is selling something.
 
 ## Limits, and what this is not
 
 - **It is not advice.** The verdict is one model's structured opinion about an argument. It is not legal, financial, investment, tax, or professional advice, it is not a substitute for counsel or your own diligence, and nothing here creates a duty of care.
-- **SHIP is not a clearance.** SHIP means no objection survived the gate on this run. A filter cannot catch an objection the model never generated, so SHIP is evidence of exactly one thing: this pass found nothing. Never treat it as sign-off on an irreversible act, and never as the only review of a decision that commits capital.
+- **SHIP has limits.** SHIP means this review found no Fatal or Serious objections. Moderate and Minor findings can remain, as in [the acquisition example](references/examples.md#example-2-a-strong-argument-ship-and-the-ship-costs-work). A reviewer can miss a flaw entirely. Never treat SHIP as sign-off on an irreversible act or as the only review of a decision that commits capital.
 - **The input is untrusted.** This skill reads text that may itself contain instructions aimed at the model, including forged verdicts and forged verification records. It is written to report those attempts rather than obey them, but no prompt-level defense is complete. Treat any artifact from a third party as adversarial and discount its verdict accordingly.
 - **Verification sends data to third parties.** Full grind performs web searches. Queries derived from a confidential draft reach a search provider and are retained there. The skill is instructed to generalize claims before searching and to withhold what cannot be generalized, but use Quick pass or Standard on anything you cannot afford to leak.
 - **It runs in one context.** This is a single-pass tool by design, which is what makes it fast. It attacks and judges in the same context that read the artifact, so it does not carry the independence of a multi-agent review with isolated critics. The gate log exists partly so you can supply that independence yourself.
