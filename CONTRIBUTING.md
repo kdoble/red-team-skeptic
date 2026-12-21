@@ -26,7 +26,7 @@ The gate log is the important part. It shows which filter made the wrong call, w
 
 ## Adding a fixture
 
-The strongest contribution is a fixture. `fixtures/` holds arguments with known correct outcomes, and `fixtures/EXPECTED.md` states what a correct run does on each.
+The strongest contribution is a fixture. Put only the draft in `fixtures/inputs/case-NN.md`, using the next two-digit number. Keep the expected result, background and grading notes in a matching section of `fixtures/EXPECTED.md`.
 
 A good fixture is one where the wrong answer is tempting. A bait argument that no model would over-flag teaches nothing. Include your fixture, the expected verdict, what must be caught, and specifically what must **not** be flagged.
 

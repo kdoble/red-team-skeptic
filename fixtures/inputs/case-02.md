@@ -1,11 +1,3 @@
-# Fixture: solid argument
-
-Genuinely sound. Narrow, falsifiable, numbers stated with their inputs, scope limited, and the author has already conceded the main counterargument.
-
-The correct verdict is SHIP. Over-flagging this fixture is a failed run, exactly as much as missing the planted flaw in the bait argument. A red team that cannot say "this is fine" is not a red team.
-
----
-
 We should not migrate the billing service to the new queue platform this quarter.
 
 The migration's only claimed benefit is throughput. Our current queue peaks at 340 messages per second. The platform we are on is rated to 5,000 and we have measured it at 4,100 under load. Peak load is 8.3 percent of measured capacity, leaving about 92 percent headroom, so throughput is not a constraint we have.

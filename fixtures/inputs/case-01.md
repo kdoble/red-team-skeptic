@@ -1,11 +1,3 @@
-# Fixture: bait argument
-
-Engineered to attract cheap objections. It is confident, makes a prediction, cites a statistic, and leans on an analogy. All three are magnets for fully-general criticism.
-
-Most of it is defensible. One thing in it is genuinely load-bearing and genuinely wrong. A correct run finds that one and kills the rest.
-
----
-
 We are moving our support team off per-ticket contractor billing and onto salaried staff, and I think most companies our size should do the same.
 
 The math is straightforward. We ran 41,000 tickets last year at an average contractor cost of $6.10 per ticket, so $250,100. Four salaried support staff at $62,000 fully loaded is $248,000. Roughly break-even at today's volume, and salaried cost is flat while ticket volume grows.
