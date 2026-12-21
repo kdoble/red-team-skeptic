@@ -26,7 +26,7 @@ A red team that always finds fatal flaws is broken. If the argument is strong, t
 
 ## Install
 
-Download the [v1.0.0 release ZIP](https://github.com/kdoble/red-team-skeptic/archive/refs/tags/v1.0.0.zip) and extract it in Downloads. The archive pins the version and contains no Git history. Read `SKILL.md` and `references/` before installing. If extraction fails, stop.
+Download the [v1.0.1 release ZIP](https://github.com/kdoble/red-team-skeptic/archive/refs/tags/v1.0.1.zip) and extract it in Downloads. The archive pins the version and contains no Git history. Read `SKILL.md` and `references/` before installing. If extraction fails, stop.
 
 Open a terminal in your project. Set `src` to the extracted folder that directly contains `SKILL.md`. Some ZIP tools add an extra folder. For an installation across all projects, start in your home directory instead.
 
@@ -35,7 +35,7 @@ Open a terminal in your project. Set `src` to the extracted folder that directly
 **macOS, Linux or Git Bash**
 
 ```bash
-src="$HOME/Downloads/red-team-skeptic-1.0.0"
+src="$HOME/Downloads/red-team-skeptic-1.0.1"
 dest=".claude/skills/red-team-skeptic"
 test -f "$src/SKILL.md" && test -f "$src/LICENSE" &&
   test -f "$src/references/examples.md" && test -f "$src/references/evaluation-framework.md" &&
@@ -50,7 +50,7 @@ test -f "$src/SKILL.md" && test -f "$src/LICENSE" &&
 ```powershell
 & {
     $ErrorActionPreference = 'Stop'
-    $src = "$HOME\Downloads\red-team-skeptic-1.0.0"
+    $src = "$HOME\Downloads\red-team-skeptic-1.0.1"
     $dest = '.claude\skills\red-team-skeptic'
     foreach ($file in 'SKILL.md','LICENSE','references\examples.md','references\evaluation-framework.md') {
         if (!(Test-Path -LiteralPath (Join-Path $src $file) -PathType Leaf)) {
