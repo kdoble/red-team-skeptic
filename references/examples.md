@@ -4,7 +4,7 @@ Three complete runs in the exact output contract, then one labeled anti-example 
 
 ---
 
-## Example 1: A public post. PATCH.
+## Example 1: A public post. RETHINK.
 
 ### Draft
 
@@ -19,7 +19,7 @@ Three complete runs in the exact output contract, then one labeled anti-example 
 ### Output
 
 ```text
-VERDICT: PATCH. The cost-base insight is sound and worth publishing; the advice built on it assumes a pass-through the incentives do not support.
+VERDICT: RETHINK. The vendor can pocket the savings, so the advice to clients needs a new premise about their bargaining power.
 Mode: Standard. Web verification: not run.
 
 LOAD-BEARING ASSUMPTION
@@ -32,7 +32,7 @@ STRONGEST OPPOSITION
 FINDINGS THAT SURVIVED THE GATE
 | Claim (quoted verbatim) | Sound/Safe | Problem and mechanism | Severity | Fix |
 |---|---|---|---|---|
-| "the ones who do will pass the savings on" | Sound | A vendor cutting its own cost base has every incentive to keep the margin. Contracts are multi-year and switching is painful, so the competitive pressure that would force pass-through is weak. | Serious: Load high, Likelihood high, Cost medium | Reframe around what the client controls: negotiate rates against the coming cost drop rather than assuming a voluntary rebate. |
+| "the ones who do will pass the savings on" | Sound | A vendor can keep the margin. A multi-year contract and high switching costs weaken the pressure to lower prices. | Fatal: Load high, Likelihood high, Cost medium | Rebuild the advice around when clients can negotiate lower rates. Show where the contract or competing bids give them leverage. |
 | "Every company should be pushing their support vendor to adopt AI now" | Safe | AI handling of support work is uneven. Ticket routing and tier-one deflection are real; full case ownership is not. A domain expert detaches this line and discredits the piece with it. | Moderate: Load medium, Likelihood high, Cost low | Scope it to the tasks that are ready. |
 
 GATE LOG
@@ -45,7 +45,7 @@ GATE LOG
 Stacking check: all three cuts lean the same way, toward the draft overstating how ready AI is to absorb support work. That is a one-sided residue, so it was re-examined rather than counted. The mechanism generating all three is already promoted as the second finding, the unscoped "every company" line. No separate stacking finding.
 
 TRIAGE
-- Fix first: the pass-through assumption. Defend it or reframe the advice.
+- Fix first: the pass-through assumption. Changing "will" to "might" leaves clients with no reason to push for adoption. A case for negotiating at renewal needs evidence of bargaining power.
 - Worth addressing: scope the "every company" line.
 - What would change this verdict: evidence that vendor price competition is strong enough to force pass-through would move this toward SHIP.
 - Claims mapped: 4. Attacked: 4. Not attacked: none.
